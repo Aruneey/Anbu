@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anbu message</title>
+<meta name="claude:search" content="A small greeting page that shows a playful Tamil message in English letters with a beating heart. It is the destination of a QR code scan.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* one centred card on a deep berry ground, a single beating heart */
+:root{--a:#4a0e36;--b:#c22a68;--card:#fff5f7;--ink:#4a0e36;--hot:#d6246a;color-scheme:light}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(160deg,var(--a),var(--b));font-family:"Baloo 2",system-ui,sans-serif;color:var(--ink);display:grid;place-items:center;min-height:100%;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box}
+main{background:var(--card);border-radius:32px;padding:48px 24px;max-width:420px;width:100%;box-sizing:border-box;text-align:center;box-shadow:0 24px 60px #0005}
+.h{font-size:76px;line-height:1;color:var(--hot);animation:beat 1.2s ease-in-out infinite}
+p{font-size:22px;font-weight:500;margin:20px 0 24px}
+h1{font-size:40px;line-height:1.25;font-weight:800;color:var(--hot);margin:0;text-wrap:balance}
+@keyframes beat{15%{transform:scale(1.18)}30%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.h{animation:none}}
+.f{position:fixed;bottom:-40px;color:#ff8fb8;animation:up linear infinite;pointer-events:none}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg)}}
+main{position:relative}
+p{min-height:1.6em}h1{min-height:3.8em}
+.cur::after{content:"|";color:#d6246a}
+</style>
+<main>
+  <div class="h" aria-hidden="true">&#9829;</div>
+  <p>Na summa ketta, kaasu la vena 😄</p>
+  <h1>Ungal anbu mattum pothum 😅✨</h1>
+</main>
+<script>
+for(let i=0;i<24;i++){const h=document.createElement('span');h.className='f';h.textContent='\u2665';h.setAttribute('aria-hidden','true');
+h.style.left=Math.random()*95+'vw';h.style.fontSize=14+Math.random()*26+'px';h.style.animationDuration=5+Math.random()*5+'s';h.style.animationDelay=-Math.random()*9+'s';document.body.appendChild(h)}
+const els=[document.querySelector('main p'),document.querySelector('main h1')];
+const txt=els.map(e=>Array.from(e.textContent));els.forEach(e=>e.textContent='');
+let k=0,i=0;(function type(){const e=els[k];e.classList.add('cur');
+if(i<txt[k].length){e.textContent+=txt[k][i++];setTimeout(type,90)}
+else if(k<1){e.classList.remove('cur');k++;i=0;setTimeout(type,700)}})();
+</script>
